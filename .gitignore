@@ -1,0 +1,42 @@
+# Environment
+.env
+.venv/
+venv/
+
+# Dependencies
+node_modules/
+
+# Build outputs
+target/
+dist/
+build/
+coverage/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs and data
+logs/
+data/
+*.log
+*.tmp
+*.temp
+
+# Score and round metadata (don't leak into published project)
+score.json
+progress.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,101 @@
+# EMR Self-Confession QA - 默认配置
+# 病历自述式质控报告生成器配置文件
+
+# LLM 配置
+llm:
+  # LLM 提供商: openai / anthropic
+  provider: openai
+  # 模型名称
+  model: gpt-4o-mini
+  # API 密钥（建议使用环境变量 OPENAI_API_KEY / ANTHROPIC_API_KEY）
+  api_key: null
+  # API Base URL（可选，用于代理）
+  base_url: null
+  # 温度参数
+  temperature: 0.7
+  # 最大 token 数
+  max_tokens: 500
+  # 最大重试次数
+  max_retries: 3
+  # 重试初始延迟（秒）
+  retry_delay: 1.0
+  # 重试退避因子
+  retry_backoff_factor: 2.0
+  # 默认并发数
+  max_concurrent: 5
+
+# Prompt 模板配置
+prompts:
+  # 自述风格: default / brief / detailed
+  default_style: default
+  # 自述文本长度上限（字符数）
+  max_confession_length: 500
+  # 是否使用详细分析模式
+  detailed_mode: false
+  # 自定义提示模板路径（可选，留空使用内置模板）
+  custom_template_path: null
+
+# 规则引擎配置
+rule_engine:
+  # 是否启用规则引擎
+  enabled: true
+  # 时间倒置检查
+  check_time_inversion: true
+  # 自相矛盾检查
+  check_self_contradiction: true
+  # 逻辑互斥检查
+  check_logical_exclusion: true
+  # 关键字段缺失检查
+  check_missing_critical_field: true
+  # 互斥值对（用于自相矛盾检测）
+  contradictory_pairs:
+    - ["好转", "恶化"]
+    - ["稳定", "不稳定"]
+    - ["治愈", "未愈"]
+    - ["死亡", "存活"]
+    - ["有", "无"]
+    - ["阳性", "阴性"]
+    - ["正常", "异常"]
+  # 逻辑互斥诊断组
+  exclusion_diagnosis_groups:
+    - ["好转", "恶化"]
+    - ["治愈", "未愈", "死亡"]
+    - ["稳定", "不稳定", "危重"]
+    - ["入院", "出院"]
+  # 关键字段列表
+  critical_fields:
+    - 病历号
+    - 患者ID
+    - 入院时间
+    - 科室
+
+# 语义节点提取器配置
+extractor:
+  # 是否启用不确定性标记
+  enable_uncertainty_marking: true
+  # 修改频率阈值（超过此值标记为不确定）
+  modification_frequency_threshold: 3
+  # 时间间隔阈值（秒，修改间隔小于此值标记为可疑）
+  time_interval_threshold: 3600
+
+# 输出配置
+output:
+  # 默认输出格式: markdown / json
+  default_format: markdown
+  # 报告是否包含规则引擎结果
+  include_rule_results: true
+  # 报告是否包含摘要
+  include_summary: true
+  # 时间戳格式
+  timestamp_format: "%Y-%m-%d %H:%M:%S"
+
+# CLI 配置
+cli:
+  # 默认进度条显示
+  default_show_progress: true
+  # 默认流式输出
+  default_stream: false
+  # 调试模式
+  verbose: false
+  # Dry-run 模式
+  dry_run: false
